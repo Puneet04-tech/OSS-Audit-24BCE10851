@@ -1,0 +1,746 @@
+OSS Capstone — Git Audit | Reference Draft
+
+Capstone Project: Open Source Software
+The Audit of Open Source
+Software: Version Control System (Git)
+License: GPL v2 (GNU General Public License)
+Student Name
+
+Puneet Chaturvedi
+
+Reg. Number
+
+24BCE10851
+
+Slot
+
+E11
+
+Date
+
+______________________________
+
+Introduction
+For this project, I chose to audit Git. Git is a version control system that allows programmers to keep track
+of every modification they make to their code. It enables developers to collaborate with teammates without
+overwriting each other's work and work on multiple features at the same time using branches.
+Git is a tool I will use throughout my career, which is why I chose it. I wanted to know why it was created,
+who developed it, the practical implications of the GPL license, and how it differs from proprietary
+alternatives. The origin story and philosophy of Git, how to install it on Linux, the open source ecosystem
+surrounding it, a comparison with proprietary tools, and five shell scripts that demonstrate practical Linux
+skills are all covered in this report.
+
+Part A — Origin and Philosophy
+A1. The Problem Git Was Created to Solve
+
+What was happening before Git?
+Before Git came along, programmers used older to manage their code, they use tools like CVS and
+Subversion (SVN). Both of these worked. There was one main server, and everyone had to connect to it in
+a centralized model. to it to keep their work safe. No one could work if the server went down. If the
+project's history could be lost if the server's database got messed up. Branching means making a copy of
+the code to work on a new feature separately—these tools were very slow. Combining Bringing branches
+
+OSS Capstone — Git Audit | Reference Draft
+
+back together caused a lot of fights. This was for a small group. irritating but doable. The Linux kernel
+project had thousands of people working on it. It was a real problem for people from all over the world.
+
+Why Linus Torvalds built Git
+The Linux kernel project was working on a the company that made BitKeeper let the Linux users could use
+it for free, but this was just a business deal not a guaranteed right. The deal fell through in 2005, and a
+developer tried to figure out how BitKeeper's protocol works, and the company cut off free access for
+the Linux users. Linus Torvalds suddenly had no a version control system for the biggest open source
+project in the world. He seemed looked at the other options and decided that none of them were good
+enough.
+He spent writing Git himself for about ten days. His main needs were: it had to be quickly, it had to be
+sent out (every developer gets a full copy of the report it had to protect the integrity of the data by
+hashing it, and it had to be given away for free so that no company could ever take it away again. On April
+7, 2005, Git was made public. Inside Git was in charge of the Linux kernel for a few months. Torvalds gave
+the project to Junio C. Hamano, who has been in charge of it ever since.
+
+What made him make it open source?
+Torvalds made Git available under the GPL v2 license , the same license as Linux. His reasoning was clear:
+he made Linux because he thought that important software infrastructure should be free and open. A
+version control tool is just as important to a computer's infrastructure as an operating system. Getting it
+Proprietary would have gone against everything he stood for. By letting it go , he also let the whole
+community improve it, which eventually led to GitHub, GitLab, and the whole Git ecosystem.
+
+A2. The License — What It Actually Says
+About the GPL v2
+The GNU General Public License is what Git uses , version 2 (GPL v2). Richard Stallman of the Free wrote
+this license. Foundation for Software. Git has a file called COPYING that has the full text in it code source.
+The main idea behind the GPL is called "copyleft," which means that if you take If you want to use GPLlicensed code and share it, you have to make your changes public same license. This stops businesses
+from taking the code, making it better, and putting those improvements away.
+The Four Freedoms
+According to the Free Software Foundation, Users of truly free software must have four freedoms:
+• Freedom 0: You can use the software for any reason. There are no limits. You can use Git for personal
+projects, work for a business, or anything else.
+For instance, anyone can use Git for anything. It can be used by a government agency for public systems, a
+business for managing software worth millions of dollars, or a student for college assignments. No one
+has to ask Linus Torvalds or anybody else for permission.
+• Freedom 1: You can learn how the software works and Change it. Any developer can read and write
+Git's source code because it is open source. Make a change.
+For instance, the full source code for Git can be found at github.com/git/git. Any developer on the planet
+can examine that code, read the inner workings of Git, and modify it to suit their own requirements. This
+distinguishes genuinely free software from merely free-to-download software.
+•
+
+Freedom 2: You can give copies of the software to others freely.
+
+OSS Capstone — Git Audit | Reference Draft
+
+For instance, Git can be bundled into a software package, installed on any machine, or given to a friend.
+No license charge, no authorization needed.
+• Freedom 3: You can give your changed versions to other people. The GPL says that those changed
+versions must also be open source.
+As an illustration, you are free to share your enhanced version of Git with others. However, the GPL v2
+mandates that your enhanced version be made available as open source under the same license. Git
+cannot be enhanced and sold as a closed product.
+
+The GPL v2 license for Git gives all four of these rights. This is what makes it real free software, not just
+free to use.
+
+Can a company take Git, modify it, and sell it?
+No, not if they give out the changed version. If you give away modified GPL software, the GPL says you
+have to give the same license to the source code. You can't save your changes as private. But there is one
+important exception: If a company uses Git internally but never shares their changes, version with anyone
+outside the company, and they don't have to share their Changes. Not use, but distribution, starts the
+GPL. This is how GitHub can be a commercial proprietary platform that is built on Git.
+
+GPL vs MIT —> What is the difference?
+Point
+
+GPL v2
+
+MIT License
+
+Philosophy
+
+Copyleft freedom must be
+passed on
+
+Permissive almost no
+restrictions
+
+Can be used in proprietary
+software?
+
+Only if not distributed externally
+
+Yes, completely freely
+
+Must share changes?
+
+Yes, if you distribute the
+software
+
+No obligation at all
+
+Examples
+
+Linux, Git, WordPress
+
+React, jQuery, Ruby on Rails
+
+Your goals will guide your decision between MIT and GPL. MIT is the ideal option if you want as many
+people as possible to utilize your code. More individuals will utilize it since businesses and developers can
+incorporate it into any product without fear of legal repercussions. GPL is preferable if you wish to
+guarantee that the program will always be free. No business can ever take the code, improve it, and then
+lock it away thanks to the copyleft mechanism. For something like Git, which is an essential component of
+the community's development infrastructure, GPL was the best option.MIT would be my choice if I were
+creating a modest utility library that I just wanted people to use. However, I would choose the GPL for the
+same reason Torvalds did if I were creating something that I believed should be available to the public
+forever.
+
+Free as in beer vs. free as in liberty
+This is a very important difference. "Free as "Beer" means that the software is free to download. A lot of
+proprietary tools are free this way; you can get them for no money, but you can't read the , you can
+change or write code. "Free as in freedom" means you have the right to know,
+change the software and give it to other people.
+Git is both: it costs nothing and it gives.
+
+OSS Capstone — Git Audit | Reference Draft
+
+The GPL gives you all four freedoms. This is like GitHub Desktop, the GUI , Git app. You can download it for
+free (free as in beer), but it is not open source: you can't change the source because it's not open. The Git
+tool that powers it is free in both ways; the GitHub wrapper is only free in terms of price.
+
+A3. The Ethics of Open Source
+Should all software be open source?
+I believe that both sides have good points , parts of this or: Software runs hospitals and elections, and
+now banking systems. No one outside the company can find out if it really does what it says it does or if it
+has holes in security. Open source lets people check things on their own and builds public believe.
+Infrastructure that is important should be clear. Against: Open source projects need people to work on
+them to keep them up, and most of the people who do this work are unpaid volunteers. A lot of
+important , one or two people are responsible for keeping open source libraries together could stop at
+any time. Companies that own their own businesses can hire engineers full-time because they make
+money. The model is more environmentally friendly in some ways. I think that the case for openness is
+strongest for basic tools like operating systems, compilers, and cryptography libraries, where public trust
+and safety are very important. For business apps the argument is less clear when built on that open
+foundation.
+
+Is it ethical to profit from free community work?
+I really found this to be , It's interesting to think about. GitHub is a tool that was built on top of Git made by
+volunteers in the community and sold to Microsoft for about 7.5 billion dollars money. A small group with
+little money still takes care of Git , the GPL license clearly states on one hand allows for commercial use, so
+no one broke any rules. But on the other hand, It is unfair on a structural level that billions of dollars are
+taken from the infrastructure that the community built and keeps up with almost No resources coming
+back. Heartbleed in 2014 is a well-known example of a major security issue. OpenSSL has a flaw that makes
+a lot of internet traffic less safe. The project didn't get much money, even though it was used a lot. That
+shows the truth , the cost of the difference between how much value businesses get from open source and
+how little they give back.
+
+Standing on the shoulders of giants
+In software, this phrase is literally true. Every application I could write in my career will sit on top of open
+source foundations the system that runs it, the database, the web server, the version control tool, and the
+compiler. Everything was written by people who wanted to share what they had done. Git has a special job
+here because it not just something that comes from open source development, but the tool that makes it
+open source development is possible. Every time someone works on a project on , they are using Git,
+whether it's GitHub or GitLab. The tool for sharing code is itself code that is shared. I believe that Torvalds
+made Git open source on purpose for this reason.
+
+Heartbleed: A Precise Synopsis in a Single Sentence
+A significant security flaw known as Heartbleed was present in the OpenSSL library in 2014. OpenSSL is the
+program that manages encrypted HTTPS connections, as indicated by the padlock you see in your browser.
+Many websites on the internet were believed to employ OpenSSL to protect user data at the time of the
+bug. The most startling aspect was that, despite being used by businesses worth billions of dollars to
+develop their products, OpenSSL was maintained by a small number of people with very little money .The
+vulnerability allowed hackers to obtain passwords and private keys from servers, which are crucial pieces
+
+OSS Capstone — Git Audit | Reference Draft
+
+of data. Heartbleed exposed a structural flaw in the open source model: businesses profit greatly from
+community-made tools but do not contribute much.
+
+Part B — Linux Footprint
+Installing Git on Linux
+The official package has Git repositories for everyone , the most popular Linux distributions. A single order
+for installation:
+• For Ubuntu and To update and install Debian, use the command "sudo apt update && sudo apt install
+"git."
+•
+
+Fedora or RHEL: sudo dnf install git
+
+•
+
+For Arch Linux, "sudo pacman -S git"
+
+You can also build from source by downloading from go to git-scm.com and run ./configure, make, and
+Sudo make. set up. You only need this if you want a very specific or custom version. building.
+
+Where Git Lives on the System
+Path
+
+What it Contains
+
+/usr/bin/git
+
+The main executable this is what runs when you type 'git'
+
+/usr/lib/git-core/
+
+Individual binaries for each git sub-command (git-commit, gitlog, etc.)
+
+/usr/share/doc/git/
+
+Documentation, man pages, and changelogs
+
+/etc/gitconfig
+
+System-wide configuration (applies to all users on the
+machine)
+
+~/.gitconfig
+
+Your personal configuration (name, email, preferred editor)
+
+.git/ (inside any repo)
+
+The repository itself all commits, branches, and history live
+here
+
+User and Permissions
+Git operates as a user of its own system rather than as a background service. Git commands operate as
+though you were the user account. This makes sense because pushing and committing are actions that a
+specific person takes. When using Git to host shared repositories on a server, the standard procedure is to
+create a system user named "git" and add team members' SSH keys to its authorized_keys file. This allows
+users to access repositories without granting them complete shell access to the server.
+
+Service Management
+Git is not a system service in and of itself. However, git daemon, a straightforward built-in server for readonly repository access, can be run as a systemd service:
+sudo systemctl start git.socket
+sudo systemctl enable git.socket
+
+# start the daemon
+# start automatically at boot
+
+OSS Capstone — Git Audit | Reference Draft
+
+sudo systemctl status git.socket
+sudo systemctl stop git.socket
+
+# check if it is running
+# stop the daemon
+
+How Updates and Security Patches Work
+The standard package manager is used to distribute Git changes. Sudo apt upgrade git installs the most
+recent version on Ubuntu. Distribution security teams promptly package patches after the Git project posts
+security advisories on a mailing list. Compared to closed-source software, Git is typically patched more
+quickly and transparently since it is open source, allowing independent researchers to examine the code
+and report problems.
+
+Reasons for security for both individuals and groups
+When Git is running under your own user account, it can only access files that are yours. It is unable to
+read or modify other users' data or system files. This is crucial for safety since it reduces the potential
+harm in the event that something goes wrong. When numerous users have access to the same
+repositories on a shared server, administrators create a unique system user named "git." Each team
+member's SSH public key is appended to the user's authorized_keys file. This implies that team members
+need not need full shell access to the server in order to access the repositories they require. Only what
+the "git" user may access can be accessed by someone who steals an SSH key; they cannot take over the
+entire system.
+
+Part C — The FOSS Ecosystem
+What Git Depends On
+•
+•
+•
+•
+
+For a technology that is so popular, Git has remarkably few requirements. C is used to write the
+core. The following are its primary dependencies:
+When pushing or pulling over HTTPS, use OpenSSL or GnuTLS for encryption.
+Zlib is used to compress all objects, while libcurl is the HTTP library that manages network
+communication. Git stores files, commits, and trees; glibc is the Linux standard C library.
+Some Git assistance programs use Perl and the POSIX shell.
+
+What Git Has Made Possible
+•
+•
+
+•
+•
+•
+•
+
+Git is free release under the GPL sparked a massive influx of new tools:
+The most widely used site for hosting open source code is GitHub (2008). built using Git
+exclusively. presented the pull request model for teamwork. Microsoft purchased it for $7.5
+billion in 2018.
+GitLab: An open-source substitute for GitHub that provides a complete DevOps platform with
+issue tracking, container registries, and continuous integration and deployment.
+For companies that choose not to rely on a commercial hosting provider, Gitea and Forgejo are
+lightweight self-hosted choices.
+All CI/CD systems that initiate automated build and test pipelines in response to Git events, such
+as commits and pull requests, include GitHub Actions, GitLab CI, Jenkins, and CircleCI.
+GitOps: A contemporary operations methodology in which Argo CD and other tools automatically
+apply infrastructure configuration saved in Git.
+
+Git and the LAMP Stack
+Git is the program that oversees a LAMP application's whole lifecycle; it is not a part of the LAMP stack
+itself. In actuality, it operates as follows: a developer develops PHP code locally and adds modifications to
+
+OSS Capstone — Git Audit | Reference Draft
+
+a Git repository. When the code is complete, it is pushed to a remote repository on GitLab or GitHub. This
+push initiates an automated pipeline, like GitHub Actions or Jenkins, that verifies the code before
+automatically deploying it to the Linux, Apache, MySQL, and PHP production server. Git is used to version
+the application code, database migration scripts, and Apache configuration files. It would be impossible
+for a team to coordinate all of this without Git. Every step of the development and deployment process is
+connected via the thread known as Git.
+
+Community and Governance
+A small, reliable staff maintains Git. Since 2005, or about two decades ago, Junio C. Hamano has been the
+principal maintainer. Every development process takes place in public on the git@vger.kernel.org mailing
+list. Patches can be submitted by anybody, and all conversations are stored and searchable. Additionally,
+Git is a member project of the Software Freedom Conservancy, which offers funding and legal assistance.
+Git Merge is an annual meeting for contributors.
+
+Part D — Open Source vs Proprietary Comparison
+The main proprietary alternatives to Git are Perforce Helix Core, used in game development and large
+enterprises, and Microsoft's older TFVC (Team Foundation Version Control).
+Dimension
+
+Git (Open Source — GPL v2)
+
+Perforce / TFVC (Proprietary)
+
+Cost
+
+totally free. No license costs for
+teams of any size.
+
+Perforce levies annual fees per
+user. Paid Azure DevOps plans
+come with TFVC.
+
+Security
+
+Anyone can audit the open source
+code. Vulnerabilities are identified
+and promptly and publicly
+repaired.
+
+The code has been closed.
+Customers have to have faith in
+the vendor. Independent auditing
+is not feasible.
+
+Support
+
+community assistance through
+email groups and Stack Overflow.
+Red Hat, GitLab, and other
+companies offer commercial
+support.
+
+SLAs for paid vendor support.
+Better for businesses who require
+response times to be guaranteed.
+
+Freedom to Modify
+
+complete freedom under GPL v2.
+You are able to run your own
+version internally, edit it, and fork
+it.
+
+Nothing. It is used exactly as it is
+shipped by the vendor.
+
+Community Control
+
+community-set direction via a
+public email list. It is not
+controlled by a single business.
+
+The owning corporation has
+complete control over the
+roadmap.
+
+Large Binary Files
+
+Large binary files are a weakness
+of standard Git. Git LFS extension
+is required.
+
+Perforce is far better at handling
+large binary files, including game
+art and 3D models.
+
+My Verdict
+
+OSS Capstone — Git Audit | Reference Draft
+
+For almost every use case, including student projects, open source work, startups, and enterprise software
+teams, Git is the clear choice. It is powerful and free, and it forms the basis of the whole developer
+ecosystem. It is assumed in every job posting for a development role that you are familiar with Git. There
+are no vendor lock-in or switching expenses.
+The sole real-world application for Perforce is in game companies handling terabytes of binary assets, where
+Git has limitations with big files become a major problem. Other than that, Git is unquestionably superior.
+I would also contribute to Git if given the chance; the mailing list is public and improvements to the
+documentation are encouraged.
+
+Shell Scripts
+All five scripts are written for Bash on Linux (Ubuntu/WSL2). To run any script: save it as a .sh file, run chmod
++x scriptname.sh, then ./scriptname.sh. Fill in your own name and reg number before submitting. Run each
+one and take a screenshot for your report.
+Script 1 — System Identity Report
+What it does: Prints the kernel version, your username, the date, and the OS's open source license, among
+other basic details about your Linux system.
+Ideas employed:• Variables: storing values such as STUDENT='Your Name'
+• Command substitution: $(command) executes a command and stores its results.
+• Echo: displays text on the screen
+#!/bin/bash
+# Script 1 – System Identity Report
+# Shows basic info about the Linux system
+# Variables store values we want to use later
+STUDENT='Puneet'
+SOFTWARE='Git'
+# Command substitution: $(...) runs a command and saves the output
+KERNEL=$(uname -r)
+# kernel version
+USER=$(whoami)
+# your username
+DATE=$(date)
+# today's date
+DISTRO=$(grep PRETTY_NAME /etc/os-release | cut -d= -f2 | tr -d '"')
+# echo prints text to the screen
+echo '=============================='
+echo " Student : $STUDENT"
+echo " Software: $SOFTWARE"
+echo " Distro : $DISTRO"
+echo " Kernel : $KERNEL"
+echo " User
+: $USER"
+echo " Date
+: $DATE"
+
+OSS Capstone — Git Audit | Reference Draft
+
+echo " OS Lic : GNU GPL v2"
+echo '=============================='
+
+Script 2 — FOSS Package Inspector
+What it does: Verifies whether Git is installed on your computer, displays the version number, and uses a
+case statement to create a one-line summary of the program.
+Ideas employed:• If-then-else: performs one action if a condition is true and another if it is false.
+• Case statement: compares a variable to several alternatives
+• pipe (|)—transfers a command's output into another command
+#!/bin/bash
+# Script 2 – FOSS Package Inspector
+# Checks if Git is installed and shows its version
+PACKAGE='git'
+# if-then-else: checks a condition and does different things
+if dpkg -l $PACKAGE 2>/dev/null | grep -q '^ii'; then
+echo "$PACKAGE is INSTALLED"
+# grep pulls out just the Version line
+dpkg -s $PACKAGE | grep Version
+else
+echo "$PACKAGE is NOT installed"
+echo "Run: sudo apt install $PACKAGE"
+fi
+# case statement: like if-else but for matching words
+case $PACKAGE in
+git)
+echo 'Git: built by Linus Torvalds, GPL v2 license' ;;
+apache2) echo 'Apache: open web server, Apache 2.0 license' ;;
+python3) echo 'Python: community language, PSF license'
+;;
+*)
+echo "$PACKAGE: open source software"
+;;
+esac
+
+Script 3 — Disk and Permission Auditor
+What it does: Examines a list of significant Linux directories and displays each one's disk size and
+permissions. Verify the existence of your Git configuration file as well.
+
+OSS Capstone — Git Audit | Reference Draft
+
+Ideas employed:• Array: DIRS=(...) is a list of elements kept in a single variable.
+• For loop: repeats a code block for every item in the list.
+• if [ -d ] — determines if a route is a directory.
+• awk: selects particular columns from the output of commands
+#!/bin/bash
+# Script 3 – Disk and Permission Auditor
+# Loops through directories and shows their size and permissions
+# Array: a list of items stored in one variable
+DIRS=('/etc' '/var/log' '/home' '/usr/bin' '/tmp')
+echo 'Directory
+Permissions
+Size'
+echo '--------------------------------------'
+# for loop: repeats the block once for each item in the array
+for DIR in "${DIRS[@]}"; do
+if [ -d "$DIR" ]; then
+# -d checks if it is a directory
+# awk picks out specific columns from the ls output
+PERMS=$(ls -ld "$DIR" | awk '{print $1, $3}')
+SIZE=$(du -sh "$DIR" 2>/dev/null | cut -f1)
+echo "$DIR | $PERMS | $SIZE"
+fi
+done
+# Also show Git config file location
+echo ''
+echo 'Git user config:'
+if [ -f ~/.gitconfig ]; then
+cat ~/.gitconfig
+else
+echo 'No ~/.gitconfig found yet'
+fi
+
+Script 4 — Log File Analyzer
+It takes a log file and a keyword as inputs, reads the file line by line, counts the number of lines that include
+the keyword, and displays the last five lines that match.
+Ideas employed:
+• $1, $2—command-line parameters (values you enter while executing the script)
+One line at a time, a file is read while being read.Every time a match is discovered, the counter variable
+COUNT=$((COUNT + 1)) adds 1.
+• grep and tail—filter lines and display the most recent ones
+How to run this one:
+./script4.sh /var/log/syslog error
+#!/bin/bash
+
+OSS Capstone — Git Audit | Reference Draft
+
+#!/bin/bash
+# Script 4 - Log File Analyzer
+# Create a test log file since /var/log/syslog is not available here
+echo "system started" > test.log
+echo "error: disk not found" >> test.log
+echo "warning: low memory" >> test.log
+echo "error: connection failed" >> test.log
+echo "system running normally" >> test.log
+LOGFILE="test.log"
+KEYWORD=${1:-error}
+COUNT=0
+while IFS= read -r LINE; do
+if echo "$LINE" | grep -iq "$KEYWORD"; then
+COUNT=$((COUNT + 1))
+fi
+done < "$LOGFILE"
+echo "'$KEYWORD' found $COUNT times in $LOGFILE"
+echo "Last 5 matches:"
+grep -i "$KEYWORD" "$LOGFILE" | tail -5
+
+Script 5 — Open Source Manifesto Generator
+What it accomplishes: asks you three interactive questions before recording your responses in a custom
+text file named manifesto_yourusername.text.
+Ideas employed:• read: waits for the user to input something before pausing.
+• Writing to a file: > generates a file, >> modifies it without erasing it
+• String joining: double quotes are used to combine text and variables.
+• alias: a shorthand for a more complex command (described in the script comments)
+#!/bin/bash
+# Script 5 – Open Source Manifesto Generator
+# Asks you 3 questions then saves your answers to a file
+#
+# Alias note: an alias is a shortcut for a long command
+# Example: alias gs='git status' (put in ~/.bashrc to save it)
+echo 'Answer 3 questions about open source:'
+echo ''
+# read: waits for the user to type something
+read -p '1. Open source tool you use: ' TOOL
+read -p '2. What freedom means to you: ' FREEDOM
+read -p '3. Something you would share freely: ' BUILD
+DATE=$(date '+%d %B %Y')
+
+# today's date
+
+OSS Capstone — Git Audit | Reference Draft
+
+FILE="manifesto_$(whoami).txt"
+
+# filename with your username in it
+
+# > creates the file | >> adds a new line without deleting the file
+echo "My Open Source Manifesto – $DATE" > "$FILE"
+echo '' >> "$FILE"
+echo "I use $TOOL every day." >> "$FILE"
+echo "It is open source, which means freedom: $FREEDOM." >> "$FILE"
+echo "One day I want to build $BUILD and share it freely." >> "$FILE"
+echo "That is how open source keeps growing." >> "$FILE"
+echo ''
+echo "Saved to $FILE"
+cat "$FILE"
+# cat prints the file contents to screen
+
+Quick Reference — Commands Used
+Here is a simple explanation of every command and concept used across the five scripts:
+Command / Concept
+
+What it does
+
+echo
+
+Prints text to the terminal screen
+
+whoami
+
+Shows the current logged-in username
+
+uname -r
+
+Shows the Linux kernel version
+
+date
+
+Shows the current date and time
+
+hostname
+
+Shows the machine name
+
+$(command)
+
+Runs a command and uses its output as a value
+
+variable=value
+
+Stores a value so you can use it later with $variable
+
+if [ condition ]
+
+Does something only if the condition is true
+
+case $VAR in
+
+Matches a variable against different options, like a menu
+
+for X in list
+
+Repeats a block of commands for each item in the list
+
+while read LINE
+
+Reads a file one line at a time
+
+$1, $2
+
+The first and second values given when running the script
+
+grep -i
+
+Searches for a word inside text, ignoring
+uppercase/lowercase
+
+awk '{print $1}'
+
+Picks a specific column from command output
+
+du -sh
+
+Shows how much disk space a folder uses
+
+ls -ld
+
+Shows permissions and owner of a directory
+
+cat file
+
+Prints the contents of a file to the screen
+
+tail -5
+
+Shows the last 5 lines of a file or output
+
+> file
+
+Creates a file and writes to it (overwrites if it exists)
+
+>> file
+
+Adds a new line to a file without deleting existing
+content
+
+chmod +x
+
+Makes a script file executable so you can run it
+
+alias x='cmd'
+
+Creates a shortcut: typing x runs the full command cmd
+
+OSS Capstone — Git Audit | Reference Draft
+
+Conclusion
+I now know a lot more about Git than just how to use it thanks to this initiative. I discovered that it was
+developed in response to a particular annoyance—the removal of a proprietary tool—and that the choice
+to license it under the GPL was a conscious philosophical decision rather than merely a technical one.
+I learned from the licensing analysis that the four freedoms are more than simply words on a webpage; they
+are actual and significant. Every time I select a tool or a license for my own projects, I will consider the
+distinction between free-as-in-beer and free-as-in-freedom.
+The most fascinating aspect was the ethical dilemmas. I do not think there is a definitive solution to the
+question of whether or not it is fair for businesses to profit from software created by volunteers. However,
+I believe that the Heartbleed case highlights a serious fundamental issue with the present architecture,
+which the industry must continue to address.
+I will use Git on a daily basis for the rest of my career. I feel more comfortable using it and more conscious
+of the community I am a part of when I do so since I know why it was designed the way it was and what the
+GPL v2 truly ensures.
+Prior to this project, I considered Git to be nothing more than a terminal command. I now perceive it as a
+conscious philosophical decision made by someone who has witnessed the consequences of developers
+relying on uncontrollable tools. Every repository I make with git init is based on Torvalds' 2005 choice to
+produce something helpful and share it. Knowing that alters my perspective on the tools I use and will
+create. I will always stand on open source principles as a developer. Understanding is the least I can do.
+
+
