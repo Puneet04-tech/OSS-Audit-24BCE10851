@@ -1,0 +1,6 @@
+My Open Source Manifesto – 25 March 2026
+
+I use git every day.
+It is open source, which means freedom: 1.
+One day I want to build nothing and share it freely.
+That is how open source keeps growing.
